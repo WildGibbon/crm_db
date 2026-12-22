@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <rect x="0" y="0" width="1200" height="820" fill="#ffffff"/>
+  <style>
+    .box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+    .line { fill: none; stroke: #000000; stroke-width: 1.3; }
+    .title { font-family: "DejaVu Sans", sans-serif; font-size: 13px; fill: #000000; text-anchor: middle; }
+    .attr { font-family: "DejaVu Sans", sans-serif; font-size: 11px; fill: #000000; }
+    .hdr { font-family: "DejaVu Sans", sans-serif; font-size: 16px; fill: #000000; text-anchor: middle; }
+  </style>
+
+  <text x="600" y="30" class="hdr">ER-диаграмма: CRM-система отдела продаж (нотация «воронья лапка»)</text>
+
+  <!-- Companies -->
+  <rect x="40" y="70" width="210" height="145" class="box"/>
+  <line x1="40" y1="96" x2="250" y2="96" class="line"/>
+  <text x="145" y="88" class="title">companies</text>
+  <text x="50" y="114" class="attr">PK company_id</text>
+  <text x="50" y="131" class="attr">name</text>
+  <text x="50" y="148" class="attr">inn (UQ)</text>
+  <text x="50" y="165" class="attr">industry</text>
+  <text x="50" y="182" class="attr">city</text>
+  <text x="50" y="199" class="attr">website (NULL)</text>
+
+  <!-- Contacts -->
+  <rect x="40" y="290" width="210" height="145" class="box"/>
+  <line x1="40" y1="316" x2="250" y2="316" class="line"/>
+  <text x="145" y="308" class="title">contacts</text>
+  <text x="50" y="334" class="attr">PK contact_id</text>
+  <text x="50" y="351" class="attr">FK company_id</text>
+  <text x="50" y="368" class="attr">full_name</text>
+  <text x="50" y="385" class="attr">email (UQ, NULL)</text>
+  <text x="50" y="402" class="attr">phone (NULL)</text>
+  <text x="50" y="419" class="attr">position (NULL)</text>
+
+  <!-- Managers -->
+  <rect x="40" y="540" width="210" height="162" class="box"/>
+  <line x1="40" y1="566" x2="250" y2="566" class="line"/>
+  <text x="145" y="558" class="title">managers</text>
+  <text x="50" y="584" class="attr">PK manager_id</text>
+  <text x="50" y="601" class="attr">full_name</text>
+  <text x="50" y="618" class="attr">email (UQ)</text>
+  <text x="50" y="635" class="attr">phone (NULL)</text>
+  <text x="50" y="652" class="attr">position</text>
+  <text x="50" y="669" class="attr">hire_date</text>
+  <text x="50" y="686" class="attr">is_active</text>
+
+  <!-- Deals (center) -->
+  <rect x="420" y="210" width="240" height="215" class="box"/>
+  <line x1="420" y1="236" x2="660" y2="236" class="line"/>
+  <text x="540" y="228" class="title">deals</text>
+  <text x="430" y="254" class="attr">PK deal_id</text>
+  <text x="430" y="271" class="attr">title</text>
+  <text x="430" y="288" class="attr">FK company_id</text>
+  <text x="430" y="305" class="attr">FK contact_id (NULL)</text>
+  <text x="430" y="322" class="attr">FK manager_id</text>
+  <text x="430" y="339" class="attr">FK stage_id</text>
+  <text x="430" y="356" class="attr">amount</text>
+  <text x="430" y="373" class="attr">created_at</text>
+  <text x="430" y="390" class="attr">expected_close_date (NULL)</text>
+  <text x="430" y="407" class="attr">closed_at (NULL)</text>
+
+  <!-- Deal Stages -->
+  <rect x="435" y="55" width="210" height="122" class="box"/>
+  <line x1="435" y1="81" x2="645" y2="81" class="line"/>
+  <text x="540" y="73" class="title">deal_stages</text>
+  <text x="445" y="99" class="attr">PK stage_id</text>
+  <text x="445" y="116" class="attr">code (UQ)</text>
+  <text x="445" y="133" class="attr">name (UQ)</text>
+  <text x="445" y="150" class="attr">sort_order</text>
+  <text x="445" y="167" class="attr">is_closed</text>
+
+  <!-- Deal Stage Log -->
+  <rect x="820" y="55" width="220" height="142" class="box"/>
+  <line x1="820" y1="81" x2="1040" y2="81" class="line"/>
+  <text x="930" y="73" class="title">deal_stage_log</text>
+  <text x="830" y="99" class="attr">PK log_id</text>
+  <text x="830" y="116" class="attr">FK deal_id</text>
+  <text x="830" y="133" class="attr">FK old_stage_id (NULL)</text>
+  <text x="830" y="150" class="attr">FK new_stage_id</text>
+  <text x="830" y="167" class="attr">changed_at</text>
+  <text x="830" y="184" class="attr">changed_by</text>
+
+  <!-- Deal Products (M:N) -->
+  <rect x="820" y="255" width="220" height="110" class="box"/>
+  <line x1="820" y1="281" x2="1040" y2="281" class="line"/>
+  <text x="930" y="273" class="title">deal_products</text>
+  <text x="830" y="299" class="attr">PK, FK deal_id</text>
+  <text x="830" y="316" class="attr">PK, FK product_id</text>
+  <text x="830" y="333" class="attr">quantity</text>
+  <text x="830" y="350" class="attr">unit_price</text>
+
+  <!-- Products -->
+  <rect x="820" y="425" width="220" height="142" class="box"/>
+  <line x1="820" y1="451" x2="1040" y2="451" class="line"/>
+  <text x="930" y="443" class="title">products</text>
+  <text x="830" y="469" class="attr">PK product_id</text>
+  <text x="830" y="486" class="attr">sku (UQ)</text>
+  <text x="830" y="503" class="attr">name</text>
+  <text x="830" y="520" class="attr">category</text>
+  <text x="830" y="537" class="attr">price</text>
+  <text x="830" y="554" class="attr">is_active</text>
+
+  <!-- Interactions -->
+  <rect x="420" y="525" width="240" height="177" class="box"/>
+  <line x1="420" y1="551" x2="660" y2="551" class="line"/>
+  <text x="540" y="543" class="title">interactions</text>
+  <text x="430" y="569" class="attr">PK interaction_id</text>
+  <text x="430" y="586" class="attr">FK deal_id (NULL)</text>
+  <text x="430" y="603" class="attr">FK contact_id (NULL)</text>
+  <text x="430" y="620" class="attr">FK manager_id</text>
+  <text x="430" y="637" class="attr">FK type_id</text>
+  <text x="430" y="654" class="attr">occurred_at</text>
+  <text x="430" y="671" class="attr">summary</text>
+  <text x="430" y="688" class="attr">next_step_date (NULL)</text>
+
+  <!-- Interaction Types -->
+  <rect x="820" y="625" width="220" height="90" class="box"/>
+  <line x1="820" y1="651" x2="1040" y2="651" class="line"/>
+  <text x="930" y="643" class="title">interaction_types</text>
+  <text x="830" y="669" class="attr">PK type_id</text>
+  <text x="830" y="686" class="attr">code (UQ)</text>
+  <text x="830" y="703" class="attr">name (UQ)</text>
+
+  <!-- Relationships (crow's foot: | = one, o = zero, < = many) -->
+
+  <!-- companies 1 : 0..* contacts -->
+  <line x1="145" y1="215" x2="145" y2="290" class="line"/>
+  <line x1="138" y1="226" x2="152" y2="226" class="line"/>
+  <circle cx="145" cy="272" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="145" y1="276" x2="137" y2="290" class="line"/>
+  <line x1="145" y1="276" x2="153" y2="290" class="line"/>
+
+  <!-- companies 1 : 0..* deals -->
+  <polyline points="250,145 335,145 335,260 420,260" class="line"/>
+  <line x1="262" y1="138" x2="262" y2="152" class="line"/>
+  <circle cx="402" cy="260" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="406" y1="260" x2="420" y2="253" class="line"/>
+  <line x1="406" y1="260" x2="420" y2="267" class="line"/>
+
+  <!-- contacts 0..1 : 0..* deals -->
+  <line x1="250" y1="330" x2="420" y2="330" class="line"/>
+  <circle cx="268" cy="330" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="259" y1="323" x2="259" y2="337" class="line"/>
+  <circle cx="402" cy="330" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="406" y1="330" x2="420" y2="323" class="line"/>
+  <line x1="406" y1="330" x2="420" y2="337" class="line"/>
+
+  <!-- managers 1 : 0..* deals -->
+  <polyline points="250,565 360,565 360,385 420,385" class="line"/>
+  <line x1="262" y1="558" x2="262" y2="572" class="line"/>
+  <circle cx="402" cy="385" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="406" y1="385" x2="420" y2="378" class="line"/>
+  <line x1="406" y1="385" x2="420" y2="392" class="line"/>
+
+  <!-- deal_stages 1 : 0..* deals -->
+  <line x1="540" y1="177" x2="540" y2="210" class="line"/>
+  <line x1="533" y1="186" x2="547" y2="186" class="line"/>
+  <circle cx="540" cy="196" r="3.5" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="540" y1="199" x2="533" y2="210" class="line"/>
+  <line x1="540" y1="199" x2="547" y2="210" class="line"/>
+
+  <!-- deals 1 : 0..* deal_stage_log -->
+  <polyline points="660,235 740,235 740,145 820,145" class="line"/>
+  <line x1="672" y1="228" x2="672" y2="242" class="line"/>
+  <circle cx="802" cy="145" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="806" y1="145" x2="820" y2="138" class="line"/>
+  <line x1="806" y1="145" x2="820" y2="152" class="line"/>
+
+  <!-- deal_stages 1 : 0..* deal_stage_log (old/new) -->
+  <line x1="645" y1="100" x2="820" y2="100" class="line"/>
+  <line x1="657" y1="93" x2="657" y2="107" class="line"/>
+  <circle cx="802" cy="100" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="806" y1="100" x2="820" y2="93" class="line"/>
+  <line x1="806" y1="100" x2="820" y2="107" class="line"/>
+
+  <!-- deals 1 : 0..* deal_products -->
+  <line x1="660" y1="310" x2="820" y2="310" class="line"/>
+  <line x1="672" y1="303" x2="672" y2="317" class="line"/>
+  <circle cx="802" cy="310" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="806" y1="310" x2="820" y2="303" class="line"/>
+  <line x1="806" y1="310" x2="820" y2="317" class="line"/>
+
+  <!-- products 1 : 0..* deal_products -->
+  <line x1="930" y1="425" x2="930" y2="365" class="line"/>
+  <line x1="923" y1="414" x2="937" y2="414" class="line"/>
+  <circle cx="930" cy="382" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="930" y1="378" x2="923" y2="365" class="line"/>
+  <line x1="930" y1="378" x2="937" y2="365" class="line"/>
+
+  <!-- deals 0..1 : 0..* interactions -->
+  <line x1="540" y1="425" x2="540" y2="525" class="line"/>
+  <line x1="533" y1="436" x2="547" y2="436" class="line"/>
+  <circle cx="540" cy="445" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <circle cx="540" cy="507" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="540" y1="511" x2="533" y2="525" class="line"/>
+  <line x1="540" y1="511" x2="547" y2="525" class="line"/>
+
+  <!-- contacts 0..1 : 0..* interactions -->
+  <polyline points="250,400 310,400 310,595 420,595" class="line"/>
+  <line x1="259" y1="393" x2="259" y2="407" class="line"/>
+  <circle cx="268" cy="400" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <circle cx="402" cy="595" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="406" y1="595" x2="420" y2="588" class="line"/>
+  <line x1="406" y1="595" x2="420" y2="602" class="line"/>
+
+  <!-- managers 1 : 0..* interactions -->
+  <line x1="250" y1="650" x2="420" y2="650" class="line"/>
+  <line x1="262" y1="643" x2="262" y2="657" class="line"/>
+  <circle cx="402" cy="650" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="406" y1="650" x2="420" y2="643" class="line"/>
+  <line x1="406" y1="650" x2="420" y2="657" class="line"/>
+
+  <!-- interaction_types 1 : 0..* interactions -->
+  <line x1="820" y1="665" x2="660" y2="665" class="line"/>
+  <line x1="808" y1="658" x2="808" y2="672" class="line"/>
+  <circle cx="678" cy="665" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+  <line x1="674" y1="665" x2="660" y2="658" class="line"/>
+  <line x1="674" y1="665" x2="660" y2="672" class="line"/>
+
+  <!-- Legend -->
+  <text x="600" y="775" class="attr" text-anchor="middle">Обозначения: | — ровно один, o — ноль (необязательная связь), &lt; — много. Связь M:N между deals и products раскрыта через deal_products.</text>
+</svg>
